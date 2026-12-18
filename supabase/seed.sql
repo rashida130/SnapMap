@@ -1,0 +1,12 @@
+-- Snapmap seed data
+--
+-- Seed users, spots and photos are created by `pnpm seed` (scripts/seed.mjs), which goes
+-- through the real Supabase API so that Auth creates the users (and the profile trigger
+-- runs), Storage receives real WebP photos, and every row passes the RLS policies.
+--
+-- Local development: `pnpm exec supabase db reset` runs the migrations and then this file;
+-- afterwards run `pnpm seed` with .env.local pointing at the local stack.
+--
+-- Nothing to insert here on purpose: auth.users rows and storage objects cannot be
+-- created correctly with plain SQL.
+select 1;

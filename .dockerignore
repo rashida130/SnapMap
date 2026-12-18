@@ -1,0 +1,18 @@
+# Keep the build context small and secret-free.
+node_modules
+.next
+.git
+.github
+.env
+.env.*
+!.env.example
+npm-debug.log*
+pnpm-debug.log*
+Dockerfile
+.dockerignore
+README.md
+docs
+supabase
+scripts
+*.tsbuildinfo
+.DS_Store
