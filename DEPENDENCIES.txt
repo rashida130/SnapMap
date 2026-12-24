@@ -1,0 +1,5 @@
+pnpm add @vis.gl/react-google-maps @tanstack/react-query zustand sonner lucide-react geist \
+  radix-ui class-variance-authority clsx tailwind-merge
+pnpm add -D tw-animate-css
+# (shadcn init installs the radix/cva/clsx/tailwind-merge/tw-animate-css ones for you;
+#  react-google-maps, react-query, sonner, geist, lucide are on the contract's list.)

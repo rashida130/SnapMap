@@ -1,0 +1,32 @@
+"use client";
+
+import { useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  const [client] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false },
+        },
+      }),
+  );
+
+  return (
+    <QueryClientProvider client={client}>
+      <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
+      <Toaster
+        theme="dark"
+        position="bottom-center"
+        toastOptions={{
+          classNames: {
+            toast: "bg-card/80! backdrop-blur-xl! border-white/10! text-foreground!",
+          },
+        }}
+      />
+    </QueryClientProvider>
+  );
+}
