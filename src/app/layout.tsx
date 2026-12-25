@@ -4,7 +4,6 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Providers } from "./providers";
 import { AppHeader } from "@/components/shell/AppHeader";
-import { GrainOverlay } from "@/components/shell/GrainOverlay";
 import { UploadPostDialog } from "@/components/upload/UploadPostDialog";
 
 export const metadata: Metadata = {
@@ -16,20 +15,19 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#121110",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="font-sans antialiased">
         <Providers>
           <AppHeader />
           <main id="main">{children}</main>
           {/* Mounted once. Opens whenever useUiStore().upload is non-null. */}
           <UploadPostDialog />
-          <GrainOverlay />
         </Providers>
       </body>
     </html>

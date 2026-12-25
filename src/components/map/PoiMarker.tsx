@@ -2,9 +2,8 @@
 
 import { memo } from "react";
 import { divIcon } from "leaflet";
-import { Marker } from "react-leaflet";
+import { Marker, Tooltip } from "react-leaflet";
 import type { PoiSummary } from "@/lib/types";
-import { categoryMeta } from "@/components/poi/category";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -14,17 +13,19 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-/** Round pin in the category colour. Selected = amber ring; hovered (from the list) = enlarged. */
+const camera = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>';
+
 export const PoiMarker = memo(function PoiMarker({ poi, selected, hovered, onSelect }: Props) {
-  const size = selected ? 24 : 18;
   const icon = divIcon({
-    iconSize: [size, size],
-    className: cn("rounded-full border-2 border-background shadow-lg",
-      selected && "ring-[3px] ring-accent",
-      hovered && !selected && "ring-4 ring-white/70"),
-    html: `<span class="block size-full rounded-full" style="background-color:${categoryMeta(poi.category).color}"></span>`,
+    iconSize: [36, 36],
+    className: cn("snap-pin", (selected || hovered) && "active"),
+    html: camera,
   });
-  return <Marker position={poi.location} icon={icon} title={poi.name}
-    zIndexOffset={selected ? 1000 : hovered ? 500 : 0}
-    eventHandlers={{ click: () => onSelect(poi.id) }} />;
+  return (
+    <Marker position={poi.location} icon={icon} title={poi.name}
+      zIndexOffset={selected || hovered ? 1000 : 0}
+      eventHandlers={{ click: () => onSelect(poi.id) }}>
+      <Tooltip direction="top" offset={[0, -18]}>{poi.name}</Tooltip>
+    </Marker>
+  );
 });

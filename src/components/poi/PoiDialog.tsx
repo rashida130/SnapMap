@@ -102,7 +102,7 @@ function PoiDialogBody({ poiId, onClose }: { poiId: string; onClose: () => void 
       <DialogTitle className="mt-2 pr-8 text-2xl">{poi.name}</DialogTitle>
       <DialogDescription asChild>
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-0.5 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-xs">
             <span className="size-2 rounded-full" style={{ backgroundColor: cat.color }} aria-hidden />
             {cat.label}
           </span>

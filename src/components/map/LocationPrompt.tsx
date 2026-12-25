@@ -30,11 +30,11 @@ export function LocationPrompt({ status, onAllow, onDismiss }: Props) {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-20 z-30 flex justify-center px-3">
+    <div className="pointer-events-none fixed inset-x-0 top-[calc(var(--browse-top)+12px)] md:left-[52%] z-30 flex justify-center px-3">
       <Glass
         role="region"
         aria-label="Location"
-        className="pointer-events-auto w-full max-w-sm animate-fade-rise rounded-xl p-4 shadow-2xl"
+        className="pointer-events-auto w-full max-w-sm animate-fade-rise rounded-2xl border-border bg-white p-4 shadow-lg"
       >
         <Kicker>Your location</Kicker>
         <p className="mt-2 text-sm font-medium">Open the map where you are</p>

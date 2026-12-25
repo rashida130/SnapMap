@@ -31,14 +31,14 @@ export function SearchBar({ value, onChange }: Props) {
 
   return (
     <div className="relative min-w-0 flex-1">
-      <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
       <Input
         type="search"
         aria-label="Search spots by name"
-        placeholder="Search spots"
+        placeholder="Search photo spots"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="px-8 [&::-webkit-search-cancel-button]:hidden"
+        className="h-11 rounded-full border-border bg-white px-12 text-base shadow-sm md:text-sm [&::-webkit-search-cancel-button]:hidden"
       />
       {text && (
         <button

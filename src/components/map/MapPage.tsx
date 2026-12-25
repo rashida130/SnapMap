@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useCallback, useMemo, useState } from "react";
+import { List, Map as MapIcon } from "lucide-react";
 import dynamic from "next/dynamic";
 import type { Map } from "leaflet";
 import { MapContext } from "./MapContext";
@@ -36,6 +37,7 @@ export function MapPage() {
 }
 
 function MapPageInner() {
+  const [showMap, setShowMap] = useState(false);
   const params = useMapParams();
   const geo = useGeolocation();
   const startUpload = useStartUpload();
@@ -80,7 +82,7 @@ function MapPageInner() {
 
   return (
     <MapContext.Provider value={map}>
-      <div className="fixed top-[4.5rem] bottom-0 inset-x-0 isolate md:left-[400px]">
+      <div className="explore-map" data-active={showMap}>
         <MapView
           onReady={setMap}
           pois={pois}
@@ -93,7 +95,12 @@ function MapPageInner() {
         />
       </div>
 
+      <button className="fixed bottom-16 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-white shadow-lg md:hidden"
+        onClick={() => setShowMap(!showMap)}>
+        {showMap ? <><List size={17}/> Show list</> : <><MapIcon size={17}/> Show map</>}
+      </button>
       <PoiList
+        showMap={showMap}
         pois={pois}
         isPending={view.isPending}
         isFetching={view.isFetching}

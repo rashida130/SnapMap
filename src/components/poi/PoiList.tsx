@@ -5,17 +5,14 @@ import { MAX_POIS_IN_VIEW } from "@/lib/constants";
 import type { PoiSummary } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Glass } from "@/components/ui/glass";
-import { Kicker } from "@/components/ui/kicker";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
-import { BottomSheet } from "./BottomSheet";
 import { CategoryFilter } from "./CategoryFilter";
 import { PoiListItem } from "./PoiListItem";
 import { SearchBar } from "./SearchBar";
-import { useIsMobile } from "./use-is-mobile";
 
 export type PoiListProps = {
+  showMap: boolean;
   pois: PoiSummary[];
   isPending: boolean;
   isFetching: boolean;
@@ -31,43 +28,26 @@ export type PoiListProps = {
   onAddSpot: () => void;
 };
 
-/** 380 px glass panel on desktop, draggable bottom sheet on phones. One body, two shells. */
-export function PoiList(props: PoiListProps) {
-  const isMobile = useIsMobile();
-  const body = <PoiListBody {...props} />;
-
-  if (isMobile) return <BottomSheet>{body}</BottomSheet>;
-
-  return (
-    <aside
-      aria-label="Spots in view"
-      className="fixed bottom-3 left-3 top-[4.5rem] z-30 hidden w-[380px] md:block"
-    >
-      <Glass className="flex h-full flex-col overflow-hidden rounded-xl shadow-2xl">{body}</Glass>
-    </aside>
-  );
-}
-
-function PoiListBody(p: PoiListProps) {
+export function PoiList(p: PoiListProps) {
   const filtered = p.q !== "" || p.cat !== null;
   const count = p.pois.length >= MAX_POIS_IN_VIEW ? `${MAX_POIS_IN_VIEW}+` : String(p.pois.length);
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex items-center justify-between px-4 pt-3 md:pt-4">
-        <Kicker>Nearby spots</Kicker>
-        <span className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground" aria-live="polite">
-          {p.isFetching && !p.isPending && <Spinner className="size-3" />}
-          {p.isPending ? "…" : `${count} ${p.pois.length === 1 ? "spot" : "spots"}`}
-        </span>
-      </div>
-
-      <div className="flex gap-2 px-4 pb-3 pt-3">
+    <>
+      <div className="spot-search">
         <SearchBar value={p.q} onChange={p.onQChange} />
-        <CategoryFilter value={p.cat} onChange={p.onCatChange} />
       </div>
-
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
+      <CategoryFilter value={p.cat} onChange={p.onCatChange} />
+      <aside className="spot-results" data-hidden={p.showMap} aria-label="Spots in view">
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <h1 className="text-[clamp(1.35rem,2vw,2rem)] font-semibold tracking-tight">
+            {filtered ? "Search results" : "Explore spots"}
+          </h1>
+          <span className="flex items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
+            {p.isFetching && !p.isPending && <Spinner className="size-3" />}
+            {p.isPending ? "…" : `${count} in view`}
+          </span>
+        </div>
         {p.errorMessage ? (
           <EmptyState
             title="Couldn't load spots"
@@ -106,7 +86,7 @@ function PoiListBody(p: PoiListProps) {
             }
           />
         ) : (
-          <ul className="space-y-0.5">
+          <ul className="spot-grid" key={JSON.stringify([p.q, p.cat])}>
             {p.pois.map((poi) => (
               <PoiListItem
                 key={poi.id}
@@ -118,7 +98,7 @@ function PoiListBody(p: PoiListProps) {
             ))}
           </ul>
         )}
-      </div>
-    </div>
+      </aside>
+    </>
   );
 }

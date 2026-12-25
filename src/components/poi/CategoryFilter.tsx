@@ -1,27 +1,28 @@
 "use client";
 
+import { Grid2X2, Trees, Mountain, Building2, Landmark, Waves, Paintbrush, Coffee, Moon, Compass } from "lucide-react";
 import { CATEGORIES } from "@/lib/constants";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-type Props = { value: string | null; onChange: (value: string | null) => void };
+const icons = {
+  nature: Trees, viewpoint: Mountain, cityscape: Building2, architecture: Landmark,
+  beach_water: Waves, street_art: Paintbrush, food_cafe: Coffee, night: Moon, other: Compass,
+};
 
-const ALL = "all"; // Radix Select doesn't allow an empty-string value.
-
-export function CategoryFilter({ value, onChange }: Props) {
+export function CategoryFilter({ value, onChange }: { value: string | null; onChange: (cat: string | null) => void }) {
   return (
-    <Select value={value ?? ALL} onValueChange={(v) => onChange(v === ALL ? null : v)}>
-      <SelectTrigger aria-label="Filter by category" className="w-[9.5rem] shrink-0">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={ALL}>All categories</SelectItem>
-        {CATEGORIES.map((c) => (
-          <SelectItem key={c.value} value={c.value}>
-            <span className="size-2 rounded-full" style={{ backgroundColor: c.color }} />
-            {c.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <div className="spot-filters" role="group" aria-label="Filter by category">
+      {[{ value: null, label: "All spots" }, ...CATEGORIES].map(cat => {
+        const Icon = cat.value ? icons[cat.value] : Grid2X2;
+        return (
+          <button key={cat.label} aria-pressed={value === cat.value} onClick={e => {
+            onChange(cat.value);
+            e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+          }}>
+            <Icon size={22} strokeWidth={1.7} />
+            {cat.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }

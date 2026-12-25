@@ -4,29 +4,29 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ---- Design tokens (Contract section 10). Dark only. ---- */
+/* Light discovery theme */
 :root {
-  --background: #121110;
-  --foreground: #dddddd;
-  --card: #1c1a18;
-  --card-foreground: #dddddd;
-  --popover: #1c1a18;
-  --popover-foreground: #dddddd;
-  --primary: #9fb4c6;
-  --primary-foreground: #121110;
-  --secondary: #26231f;
-  --secondary-foreground: #dddddd;
-  --muted: #26231f;
-  --muted-foreground: #98a4b3;
-  --accent: #ffb547; /* the ONE highlight: focus ring, live dot, selected pin */
-  --accent-foreground: #121110;
+  --background: #ffffff;
+  --foreground: #222222;
+  --card: #ffffff;
+  --card-foreground: #222222;
+  --popover: #ffffff;
+  --popover-foreground: #222222;
+  --primary: #db304e;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f5f6;
+  --secondary-foreground: #222222;
+  --muted: #f4f5f6;
+  --muted-foreground: #63666b;
+  --accent: #db304e; /* the ONE highlight: focus ring, live dot, selected pin */
+  --accent-foreground: #ffffff;
   --destructive: #b4473f;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.14);
-  --ring: #ffb547;
+  --border: #e5e5e5;
+  --input: #dedede;
+  --ring: #db304e;
   --radius: 0.5rem;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -110,7 +110,7 @@
     -webkit-font-smoothing: antialiased;
     overscroll-behavior: none;
   }
-  /* Visible amber focus ring on every control */
+  /* Visible coral focus ring on every control */
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -131,7 +131,53 @@
   }
 }
 
-.leaflet-container { background: #17232b; }
-.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.55) brightness(1.3); }
-.leaflet-container .leaflet-control-attribution { background: #101820ed; color: white; }
-.leaflet-control-attribution a { color: #bce3ff; }
+:root { --browse-top: 160px; }
+button:not(:disabled) { cursor: pointer; }
+.spot-search {
+  position: fixed; z-index: 41; top: 18px; left: 50%;
+  width: min(36vw, 520px); transform: translateX(-50%);
+}
+.spot-filters {
+  position: fixed; inset: 80px 0 auto; z-index: 35;
+  display: flex; justify-content: space-between; gap: 28px; padding: 0 3vw;
+  height: 80px; background: white; border-block: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: thin; scrollbar-color: #ddd transparent;
+}
+.spot-filters button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex: none; gap: 6px; padding-inline: 6px; white-space: nowrap;
+  font-size: 13px; font-weight: 500; color: var(--muted-foreground);
+  border-bottom: 3px solid transparent;
+}
+.spot-filters button:hover { color: var(--foreground); border-color: var(--border); }
+.spot-filters button[aria-pressed=true] { color: var(--primary); border-color: currentColor; }
+.spot-filters button:focus-visible { outline-offset: -3px; }
+.spot-results {
+  position: fixed; inset: var(--browse-top) 48% 0 0; overflow-y: auto;
+  padding: 24px 2vw 48px 3vw; scrollbar-width: thin; scrollbar-color: #ddd transparent;
+}
+.spot-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,218px),1fr)); gap: 28px 20px; }
+.explore-map {
+  position: fixed; inset: calc(var(--browse-top) + 20px) 20px 20px 52%;
+  isolation: isolate; border-radius: 20px; overflow: hidden; background: #e5eef1;
+}
+.leaflet-container { background: #aad3df; }
+.leaflet-tile-pane { filter: saturate(.7); }
+.leaflet-container .leaflet-control-attribution { background: #ffffffed; color: #333; }
+.leaflet-container .leaflet-control-zoom { border: 0; border-radius: 14px; overflow:hidden; box-shadow: 0 2px 12px #0002; }
+.leaflet-container .leaflet-control-zoom a { width: 38px; height: 38px; line-height: 38px; }
+.snap-pin {
+  display: grid; place-items: center; border-radius: 50%; background: white; color: var(--primary);
+  box-shadow: 0 2px 7px #25253555; border: 2px solid white;
+}
+.snap-pin:hover, .snap-pin.active, .snap-pin:focus-visible { background: var(--primary); color: white; }
+@media (max-width: 767px) {
+  :root { --browse-top: 188px; }
+  .spot-search { inset: 64px 16px auto; width: auto; transform: none; }
+  .spot-filters { top: 116px; height: 72px; padding-inline: 12px; gap: 14px; border-top: none; }
+  .spot-filters button { font-size: 12px; }
+  .spot-results { inset-inline: 0; padding: 18px 16px 128px; }
+  .spot-grid { gap: 22px 14px; }
+  .explore-map { inset: var(--browse-top) 0 0; border-radius: 0; }
+  .spot-results[data-hidden=true], .explore-map[data-active=false] { visibility: hidden; }
+}
