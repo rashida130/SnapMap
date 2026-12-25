@@ -1,24 +1,24 @@
 "use client";
 
 import { Suspense, useCallback, useMemo, useState } from "react";
-import { APIProvider } from "@vis.gl/react-google-maps";
+import dynamic from "next/dynamic";
+import type { Map } from "leaflet";
+import { MapContext } from "./MapContext";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { listPoisInView } from "@/lib/api";
 import { qk } from "@/lib/query-keys";
 import { round, sameBounds } from "@/lib/geo/bounds";
 import { useGeolocation } from "@/lib/geo/use-geolocation";
 import type { Bounds } from "@/lib/types";
-import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 import { PoiList } from "@/components/poi/PoiList";
 import { PoiDialog } from "@/components/poi/PoiDialog";
 import { unwrap } from "@/components/poi/unwrap";
 import { useStartUpload } from "@/components/shell/use-start-upload";
 import { LocationPrompt } from "./LocationPrompt";
-import { MapView } from "./MapView";
 import { useMapParams } from "./use-map-params";
 
-const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+const MapView = dynamic(() => import("./MapView").then(m => m.MapView), { ssr: false });
 
 export function MapPage() {
   // useSearchParams needs a Suspense boundary.
@@ -39,6 +39,7 @@ function MapPageInner() {
   const params = useMapParams();
   const geo = useGeolocation();
   const startUpload = useStartUpload();
+  const [map, setMap] = useState<Map | null>(null);
   const [bounds, setBounds] = useState<Bounds | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
@@ -75,23 +76,13 @@ function MapPageInner() {
     [],
   );
 
-  if (!API_KEY) {
-    return (
-      <div className="fixed inset-0 grid place-items-center">
-        <EmptyState
-          title="The map isn't set up yet"
-          description="Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to .env.local and restart."
-        />
-      </div>
-    );
-  }
-
   const pois = view.data ?? [];
 
   return (
-    <APIProvider apiKey={API_KEY}>
-      <div className="fixed inset-0">
+    <MapContext.Provider value={map}>
+      <div className="fixed top-[4.5rem] bottom-0 inset-x-0 isolate md:left-[400px]">
         <MapView
+          onReady={setMap}
           pois={pois}
           selectedId={params.poiId}
           hoveredId={hoveredId}
@@ -121,6 +112,6 @@ function MapPageInner() {
       <PoiDialog poiId={params.poiId} onClose={() => params.setPoi(null)} />
 
       <LocationPrompt status={geo.status} onAllow={geo.request} onDismiss={geo.dismiss} />
-    </APIProvider>
+    </MapContext.Provider>
   );
 }

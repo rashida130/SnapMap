@@ -1,7 +1,8 @@
 "use client";
 
 import { memo } from "react";
-import { AdvancedMarker, AdvancedMarkerAnchorPoint } from "@vis.gl/react-google-maps";
+import { divIcon } from "leaflet";
+import { Marker } from "react-leaflet";
 import type { PoiSummary } from "@/lib/types";
 import { categoryMeta } from "@/components/poi/category";
 import { cn } from "@/lib/utils";
@@ -15,25 +16,15 @@ type Props = {
 
 /** Round pin in the category colour. Selected = amber ring; hovered (from the list) = enlarged. */
 export const PoiMarker = memo(function PoiMarker({ poi, selected, hovered, onSelect }: Props) {
-  return (
-    <AdvancedMarker
-      position={poi.location}
-      title={poi.name}
-      anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
-      zIndex={selected ? 30 : hovered ? 20 : 10}
-      onClick={() => onSelect(poi.id)}
-    >
-      <span
-        aria-hidden
-        className={cn(
-          "block rounded-full border-2 border-background shadow-[0_2px_8px_rgba(0,0,0,.6)] transition-[transform,box-shadow] duration-[160ms] ease-spring",
-          selected
-            ? "size-6 ring-[3px] ring-accent shadow-[0_0_18px_rgba(255,181,71,.55)]"
-            : "size-[18px]",
-          hovered && !selected && "scale-150 ring-2 ring-white/70",
-        )}
-        style={{ backgroundColor: categoryMeta(poi.category).color }}
-      />
-    </AdvancedMarker>
-  );
+  const size = selected ? 24 : 18;
+  const icon = divIcon({
+    iconSize: [size, size],
+    className: cn("rounded-full border-2 border-background shadow-lg",
+      selected && "ring-[3px] ring-accent",
+      hovered && !selected && "ring-4 ring-white/70"),
+    html: `<span class="block size-full rounded-full" style="background-color:${categoryMeta(poi.category).color}"></span>`,
+  });
+  return <Marker position={poi.location} icon={icon} title={poi.name}
+    zIndexOffset={selected ? 1000 : hovered ? 500 : 0}
+    eventHandlers={{ click: () => onSelect(poi.id) }} />;
 });

@@ -39,7 +39,7 @@ export function LocationPrompt({ status, onAllow, onDismiss }: Props) {
         <Kicker>Your location</Kicker>
         <p className="mt-2 text-sm font-medium">Open the map where you are</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          We use it to centre the map and list the closest spots first. It stays in your browser.
+          We use it to centre the map and list the closest spots first. Your location is used to calculate distances.
         </p>
         <div className="mt-3 flex gap-2">
           <Button size="sm" onClick={allow} disabled={status === "requesting"}>
