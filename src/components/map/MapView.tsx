@@ -148,7 +148,7 @@ export function MapView({
         onZoomChanged={hideChip}
         onContextmenu={(e) => {
           const ll = e.detail.latLng;
-          const dom = e.detail.domEvent;
+          const dom = e.domEvent;
           if (!ll || !(dom instanceof MouseEvent)) return;
           showChip({ lat: ll.lat, lng: ll.lng }, dom.clientX, dom.clientY);
         }}
