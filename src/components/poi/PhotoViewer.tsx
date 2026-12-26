@@ -133,6 +133,7 @@ export function PhotoViewer({ items, index, onIndexChange, onClose }: Props) {
           </div>
           {post.canEdit && (
             <EditPostDialog
+              onDeleted={onClose}
               post={post}
               trigger={
                 <Button variant="secondary" size="sm">

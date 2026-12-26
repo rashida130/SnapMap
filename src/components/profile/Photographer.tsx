@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { getProfile, listUserPosts } from "@/lib/api";
 import { useCurrentUser } from "@/lib/hooks/use-current-user";
+import { readGallery } from "../poi/gallery";
+import { useQueryClient } from "@tanstack/react-query";
 import { qk } from "@/lib/query-keys";
 import { PhotoGrid } from "@/components/poi/PhotoGrid";
 import { unwrap } from "@/components/poi/unwrap";
@@ -50,18 +52,20 @@ export function Photographer({ username }: { username: string }) {
 }
 
 function Gallery({ userId }: { userId: string }) {
+  const client = useQueryClient();
   const feed = useInfiniteQuery({
     queryKey: qk.userPosts(userId),
-    queryFn: async ({ pageParam }) => unwrap(await listUserPosts(userId, pageParam)),
+    queryFn: ({ pageParam }) => readGallery(client, qk.userPosts(userId), pageParam,
+      async () => unwrap(await listUserPosts(userId, pageParam))),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: page => page.nextCursor ?? undefined,
   });
   const posts = feed.data?.pages.flatMap(page => page.items) ?? [];
   return (
     <>
-      {feed.isPending && <p role="status">Loading photos…</p>}
+      {(feed.isPending || (feed.isFetching && !posts.length)) && <p role="status">Loading photos…</p>}
       {posts.length > 0 && <PhotoGrid posts={posts} showPoiName />}
-      {feed.isSuccess && !posts.length && <p className="rounded-2xl bg-muted p-10 text-center">No photos shared yet.</p>}
+      {feed.isSuccess && !feed.isFetching && !posts.length && <p className="rounded-2xl bg-muted p-10 text-center">No photos shared yet.</p>}
       {feed.isError && <p role="alert">{feed.error.message}</p>}
       {(feed.hasNextPage || feed.isError) && (
         <Button className="mt-5 rounded-full" disabled={feed.isFetching}

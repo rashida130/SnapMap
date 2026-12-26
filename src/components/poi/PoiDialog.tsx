@@ -6,6 +6,8 @@ import { MapContext } from "../map/MapContext";
 import { Camera, Link2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { getPoi, listPoiPosts } from "@/lib/api";
+import { readGallery } from "../poi/gallery";
+import { useQueryClient } from "@tanstack/react-query";
 import { qk } from "@/lib/query-keys";
 import { pad2 } from "@/lib/geo/format";
 import type { PostWithPoi } from "@/lib/types";
@@ -42,9 +44,11 @@ function PoiDialogBody({ poiId, onClose }: { poiId: string; onClose: () => void 
     queryFn: async () => unwrap(await getPoi(poiId)),
   });
 
+  const client = useQueryClient();
   const postsQuery = useInfiniteQuery({
     queryKey: qk.poiPosts(poiId),
-    queryFn: async ({ pageParam }) => unwrap(await listPoiPosts(poiId, pageParam)),
+    queryFn: ({ pageParam }) => readGallery(client, qk.poiPosts(poiId), pageParam,
+      async () => unwrap(await listPoiPosts(poiId, pageParam))),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.nextCursor ?? undefined,
   });
@@ -165,7 +169,7 @@ function PoiDialogBody({ poiId, onClose }: { poiId: string; onClose: () => void 
       <div className="mt-8">
         <Kicker>{pad2(poi.photoCount)} photos</Kicker>
         <div className="mt-3">
-          {postsQuery.isPending ? (
+          {postsQuery.isPending || (postsQuery.isFetching && !posts.length) ? (
             <div className="columns-2 gap-2 sm:columns-3" aria-busy>
               {[140, 100, 120, 160, 110, 130].map((h, i) => (
                 <Skeleton key={i} className="mb-2 w-full" style={{ height: h }} />
