@@ -1,6 +1,6 @@
 # Snapmap
 
-Snapmap is a map of photo spots. Anyone can browse spots on a dark Google Map and look at the photos people took there. Signed-in users post 1 to 10 photos at an existing spot or create a new spot in the same flow, and manage their own posts, spots and profile.
+Snapmap is a map of photo spots. Anyone can browse spots on a Leaflet map and look at the photos people took there. Signed-in users post 1 to 10 photos at an existing spot or create a new spot in the same flow, and manage their own posts, spots and profile.
 
 > Built in two weeks by Rashida (Backend & Platform), Amani (Map & Discovery) and Aser (Accounts & Content). The single source of truth for how the parts fit together is [`docs/CONTRACT.md`](docs/CONTRACT.md).
 
@@ -17,7 +17,7 @@ Snapmap is a map of photo spots. Anyone can browse spots on a dark Google Map an
 | State | TanStack Query v5 (server state), Zustand v5 (UI state) |
 | Validation | Zod v4 |
 | Backend | Supabase: Postgres + PostGIS, Auth, Storage |
-| Map | `@vis.gl/react-google-maps` (Advanced Markers, cloud-styled Map ID) |
+| Map | Leaflet with OpenStreetMap tiles |
 | Deploy | Docker image (`output: "standalone"`) on Coolify, Oracle Cloud Always Free VM |
 
 ## Architecture
@@ -27,7 +27,7 @@ flowchart LR
   B["Browser<br/>React client components<br/>src/lib/api (data layer)"]
   N["Next.js server<br/>(Docker on Coolify)<br/>pages + proxy.ts"]
   S[("Supabase<br/>Postgres + PostGIS<br/>Auth · Storage")]
-  G["Google Maps<br/>JavaScript API"]
+  G["OpenStreetMap tiles"]
   B -- "HTML / JS" --> N
   N -- "session refresh (cookies)" --> S
   B -- "data functions (publishable key + user JWT, RLS)" --> S
@@ -66,14 +66,14 @@ pnpm dev                        # http://localhost:3000
 
 ## Environment variables
 
+Maps use Leaflet and standard OpenStreetMap tiles. No map API key or billing account is needed. An internet connection is required for tiles. Keep attribution visible and follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). Use a dedicated tile provider for high traffic.
+
 All are public browser values (Contract Section 5). In Coolify they must be **build variables**, because `NEXT_PUBLIC_*` values are baked in at build time.
 
 | Name | Example | Owner |
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://abcd.supabase.co` | Rashida |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_...` | Rashida |
-| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | `AIza...` (restricted to our domains) | Amani |
-| `NEXT_PUBLIC_GOOGLE_MAP_ID` | `a1b2c3...` (dark cloud style) | Amani |
 | `NEXT_PUBLIC_USE_MOCKS` | `true` / `false` | Rashida |
 
 ## Database overview
@@ -120,7 +120,7 @@ Last run: local Supabase stack, all 15 attacks blocked.
 1. **Server:** Oracle Cloud Always Free Ampere A1 VM (ARM, Ubuntu 24.04). Open ports 22, 80, 443 (and 8000 while setting up) in the VCN security list **and** in the VM's iptables.
 2. **Coolify:** `curl -fsSL https://cdn.coollabs.io/coolify/install.sh | sudo bash`, then open `http://<server-ip>:8000`.
 3. **App:** New Resource → Public/Private GitHub repository → branch `main` → **Build Pack: Dockerfile** → port `3000`.
-4. **Environment:** add the five variables above and tick **Build Variable** on each.
+4. **Environment:** add the three variables above and tick **Build Variable** on each.
 5. **Domain:** a free DuckDNS name (for example `https://snapmap-team.duckdns.org`) pointing to the server IP. Coolify gets a Let's Encrypt certificate. HTTPS is required for location sharing. (Coolify's generated `sslip.io` URLs stay on plain HTTP.)
 6. **Auto-deploy:** enable automatic deployment on push to `main` (GitHub App or webhook).
 7. In Supabase **Authentication → URL Configuration**, set the Site URL to the HTTPS domain.
@@ -131,8 +131,6 @@ The image builds and runs anywhere Docker runs:
 docker build -t snapmap \
   --build-arg NEXT_PUBLIC_SUPABASE_URL=... \
   --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=... \
-  --build-arg NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=... \
-  --build-arg NEXT_PUBLIC_GOOGLE_MAP_ID=... \
   --build-arg NEXT_PUBLIC_USE_MOCKS=false .
 docker run -p 3000:3000 snapmap
 ```

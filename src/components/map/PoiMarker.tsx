@@ -1,9 +1,9 @@
 "use client";
 
 import { memo } from "react";
-import { AdvancedMarker, AdvancedMarkerAnchorPoint } from "@vis.gl/react-google-maps";
+import { divIcon } from "leaflet";
+import { Marker, Tooltip } from "react-leaflet";
 import type { PoiSummary } from "@/lib/types";
-import { categoryMeta } from "@/components/poi/category";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -13,27 +13,19 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-/** Round pin in the category colour. Selected = amber ring; hovered (from the list) = enlarged. */
+const camera = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>';
+
 export const PoiMarker = memo(function PoiMarker({ poi, selected, hovered, onSelect }: Props) {
+  const icon = divIcon({
+    iconSize: [36, 36],
+    className: cn("snap-pin", (selected || hovered) && "active"),
+    html: camera,
+  });
   return (
-    <AdvancedMarker
-      position={poi.location}
-      title={poi.name}
-      anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
-      zIndex={selected ? 30 : hovered ? 20 : 10}
-      onClick={() => onSelect(poi.id)}
-    >
-      <span
-        aria-hidden
-        className={cn(
-          "block rounded-full border-2 border-background shadow-[0_2px_8px_rgba(0,0,0,.6)] transition-[transform,box-shadow] duration-[160ms] ease-spring",
-          selected
-            ? "size-6 ring-[3px] ring-accent shadow-[0_0_18px_rgba(255,181,71,.55)]"
-            : "size-[18px]",
-          hovered && !selected && "scale-150 ring-2 ring-white/70",
-        )}
-        style={{ backgroundColor: categoryMeta(poi.category).color }}
-      />
-    </AdvancedMarker>
+    <Marker position={poi.location} icon={icon} title={poi.name}
+      zIndexOffset={selected || hovered ? 1000 : 0}
+      eventHandlers={{ click: () => onSelect(poi.id) }}>
+      <Tooltip direction="top" offset={[0, -18]}>{poi.name}</Tooltip>
+    </Marker>
   );
 });

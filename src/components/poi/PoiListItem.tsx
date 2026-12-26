@@ -1,10 +1,10 @@
 "use client";
 
-import { Camera, ImageOff } from "lucide-react";
+import { Camera, MountainSnow } from "lucide-react";
 import { photoUrl } from "@/lib/api";
 import { formatDistance } from "@/lib/geo/format";
 import type { PoiSummary } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { useState } from "react";
 import { categoryMeta } from "./category";
 
 type Props = {
@@ -15,6 +15,7 @@ type Props = {
 };
 
 export function PoiListItem({ poi, selected, onHover, onSelect }: Props) {
+  const [broken, setBroken] = useState<string | null>(null);
   const cat = categoryMeta(poi.category);
   return (
     <li>
@@ -26,39 +27,24 @@ export function PoiListItem({ poi, selected, onHover, onSelect }: Props) {
         onPointerLeave={() => onHover(null)}
         onFocus={() => onHover(poi.id)}
         onBlur={() => onHover(null)}
-        className={cn(
-          "flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors duration-[160ms] hover:bg-white/10",
-          selected && "bg-white/10",
-        )}
+        className="group block w-full rounded-2xl text-left"
       >
-        <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-md bg-white/5">
-          {poi.coverPhotoPath ? (
+        <span className="relative grid aspect-[1.39] w-full place-items-center overflow-hidden rounded-2xl bg-muted">
+          {poi.coverPhotoPath && broken !== poi.coverPhotoPath ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={photoUrl(poi.coverPhotoPath)}
-              alt={`Photo at ${poi.name}`}
-              loading="lazy"
-              decoding="async"
-              className="size-full object-cover"
-            />
-          ) : (
-            <ImageOff className="size-5 text-muted-foreground" aria-hidden />
-          )}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-medium">{poi.name}</span>
-          <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2 py-0.5">
-              <span className="size-2 rounded-full" style={{ backgroundColor: cat.color }} aria-hidden />
-              {cat.label}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Camera className="size-3.5" aria-hidden />
-              <span className="sr-only">Photos: </span>
-              {poi.photoCount}
-            </span>
-            {poi.distanceM !== null && <span>{formatDistance(poi.distanceM)}</span>}
+            <img src={photoUrl(poi.coverPhotoPath)} alt="" loading="lazy"
+              onError={() => setBroken(poi.coverPhotoPath)}
+              className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          ) : <span className="grid size-full place-items-center" style={{background: `linear-gradient(145deg, ${cat.color}22, ${cat.color}77)`}}><MountainSnow className="size-12 text-foreground/50" strokeWidth={1.2} aria-label="Photo unavailable" /></span>}
+          <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-xs font-medium text-white">
+            <Camera size={14} /><span className="sr-only">Photos: </span>{poi.photoCount}
           </span>
+        </span>
+        <span className="mt-3 block truncate font-semibold tracking-tight">{poi.name}</span>
+        <span className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
+          <span className="size-2 rounded-full" style={{ backgroundColor: cat.color }} />
+          {cat.label}
+          {poi.distanceM !== null && <span>· {formatDistance(poi.distanceM)}</span>}
         </span>
       </button>
     </li>

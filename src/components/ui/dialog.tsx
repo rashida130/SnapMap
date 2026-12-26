@@ -38,7 +38,7 @@ export function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed inset-0 z-50 m-auto h-fit max-h-[88dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-white/10 bg-card/80 p-6 text-card-foreground shadow-2xl backdrop-blur-xl outline-none",
+          "fixed inset-0 z-50 m-auto h-fit max-h-[88dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-border bg-card p-6 text-card-foreground shadow-2xl backdrop-blur-xl outline-none",
           "max-md:h-dvh max-md:max-h-none max-md:w-full max-md:max-w-none max-md:rounded-none max-md:border-0",
           "data-[state=open]:animate-fade-rise data-[state=closed]:animate-fade-out",
           className,
@@ -49,7 +49,7 @@ export function DialogContent({
         {!hideClose && (
           <DialogPrimitive.Close
             aria-label="Close"
-            className="absolute right-3 top-3 inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-[160ms] hover:bg-white/10 hover:text-foreground"
+            className="absolute right-3 top-3 inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors duration-[160ms] hover:bg-muted hover:text-foreground"
           >
             <X className="size-4" />
           </DialogPrimitive.Close>

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useContext, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { useMap } from "@vis.gl/react-google-maps";
+import { MapContext } from "../map/MapContext";
 import { Camera, Link2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { getPoi, listPoiPosts } from "@/lib/api";
@@ -35,7 +35,7 @@ export function PoiDialog({ poiId, onClose }: Props) {
 }
 
 function PoiDialogBody({ poiId, onClose }: { poiId: string; onClose: () => void }) {
-  const map = useMap();
+  const map = useContext(MapContext);
   const startUpload = useStartUpload();
 
   const poiQuery = useQuery({
@@ -57,8 +57,7 @@ function PoiDialogBody({ poiId, onClose }: { poiId: string; onClose: () => void 
   // Fly the map to the spot (also on first load of a shared link).
   useEffect(() => {
     if (!map || lat === undefined || lng === undefined) return;
-    map.panTo({ lat, lng });
-    if ((map.getZoom() ?? 0) < 14) map.setZoom(14);
+    map.setView({ lat, lng }, Math.max(map.getZoom(), 14));
   }, [map, lat, lng]);
 
   // Give each post its spot so PhotoGrid can write "Photo at {spot name}" alt text.
@@ -103,7 +102,7 @@ function PoiDialogBody({ poiId, onClose }: { poiId: string; onClose: () => void 
       <DialogTitle className="mt-2 pr-8 text-2xl">{poi.name}</DialogTitle>
       <DialogDescription asChild>
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-0.5 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-xs">
             <span className="size-2 rounded-full" style={{ backgroundColor: cat.color }} aria-hidden />
             {cat.label}
           </span>
