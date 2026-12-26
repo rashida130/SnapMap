@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pencil, X } from "lucide-react";
 import { photoUrl } from "@/lib/api";
 import type { Photo, Post } from "@/lib/types";
@@ -122,13 +121,13 @@ export function PhotoViewer({ items, index, onIndexChange, onClose }: Props) {
             {post.caption && <p className="text-sm">{post.caption}</p>}
             <p className="mt-1 text-xs text-muted-foreground">
               by{" "}
-              <Link
+              <a
                 href={`/u/${post.author.username}`}
                 onClick={onClose}
                 className="text-primary underline-offset-4 hover:underline"
               >
                 {post.author.displayName} @{post.author.username}
-              </Link>{" "}
+              </a>{" "}
               · {new Date(post.createdAt).toLocaleDateString(undefined, { dateStyle: "medium" })}
             </p>
           </div>

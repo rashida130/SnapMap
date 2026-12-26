@@ -1,7 +1,6 @@
 "use client";
 
 import { useContext, useEffect, useMemo } from "react";
-import Link from "next/link";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { MapContext } from "../map/MapContext";
 import { Camera, Link2, Pencil } from "lucide-react";
@@ -108,12 +107,12 @@ function PoiDialogBody({ poiId, onClose }: { poiId: string; onClose: () => void 
           </span>
           <span>
             Added by{" "}
-            <Link
+            <a
               href={`/u/${poi.createdBy.username}`}
               className="text-primary underline-offset-4 hover:underline"
             >
               {poi.createdBy.displayName}
-            </Link>
+            </a>
           </span>
         </div>
       </DialogDescription>
