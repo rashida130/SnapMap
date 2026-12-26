@@ -109,6 +109,7 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+            report_post: { Args: { target: string; category: string; note: string }; Returns: undefined }
             "create_poi":
 { Args: { "category": Database["public"]['Enums']["poi_category"],"description": string,"lat": number,"lng": number,"name": string }; Returns: string
                            },

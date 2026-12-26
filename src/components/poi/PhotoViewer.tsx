@@ -1,5 +1,6 @@
 "use client";
 
+import { ReportPost } from "./ReportPost";
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Pencil, X } from "lucide-react";
 import { photoUrl } from "@/lib/api";
@@ -47,7 +48,7 @@ export function PhotoViewer({ items, index, onIndexChange, onClose }: Props) {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         hideClose
-        className="flex h-dvh max-h-none w-full max-w-none flex-col gap-0 rounded-none border-0 bg-black/95 p-0 [--foreground:white] [--card-foreground:white] [--muted-foreground:#ddd]"
+        className="flex h-dvh max-h-none w-full max-w-none flex-col gap-0 rounded-none border-0 bg-black/95 p-0 [--card-foreground:white] [--muted-foreground:#ddd]"
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") go(-1);
           if (e.key === "ArrowRight") go(1);
@@ -64,7 +65,7 @@ export function PhotoViewer({ items, index, onIndexChange, onClose }: Props) {
             {pad2(i + 1)} / {pad2(total)}
           </span>
           <DialogClose asChild>
-            <Button variant="ghost" size="icon" aria-label="Close viewer">
+            <Button variant="ghost" className="text-white hover:bg-white/15" size="icon" aria-label="Close viewer">
               <X />
             </Button>
           </DialogClose>
@@ -131,6 +132,7 @@ export function PhotoViewer({ items, index, onIndexChange, onClose }: Props) {
               · {new Date(post.createdAt).toLocaleDateString(undefined, { dateStyle: "medium" })}
             </p>
           </div>
+          {!post.canEdit && <ReportPost key={post.id} postId={post.id} />}
           {post.canEdit && (
             <EditPostDialog
               onDeleted={onClose}
