@@ -1,4 +1,4 @@
-// Helpers for building contract `Result`s with friendly messages.
+
 import type { AppError, ErrorCode, Result } from "../types";
 
 export const DEFAULT_MESSAGES: Record<ErrorCode, string> = {
