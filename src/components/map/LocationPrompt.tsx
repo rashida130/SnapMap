@@ -14,7 +14,7 @@ type Props = {
   onDismiss: () => void;
 };
 
-/** Small glass explainer shown before the browser's own permission prompt. */
+
 export function LocationPrompt({ status, onAllow, onDismiss }: Props) {
   if (status !== "idle" && status !== "requesting") return null;
 
