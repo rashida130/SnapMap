@@ -1,6 +1,4 @@
-// Snapmap data layer — import everything from "@/lib/api" (Shared Contract, Section 8).
-// Picks the mock or the real implementation from NEXT_PUBLIC_USE_MOCKS.
-// Both have identical signatures and behaviour; only P1 edits src/lib/api/.
+
 import type { Implementation } from "./contract";
 import { USE_MOCKS } from "./env";
 import { mockApi } from "./mock";
