@@ -22,10 +22,7 @@ export function DialogOverlay({ className, ...props }: React.ComponentProps<type
   );
 }
 
-/**
- * Centred glass dialog on desktop, full-height sheet on phones (< 768 px).
- * Centring uses inset-0 + m-auto so the fade-and-rise animation can use transform freely.
- */
+
 export function DialogContent({
   className,
   children,
