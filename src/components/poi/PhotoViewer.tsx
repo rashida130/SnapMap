@@ -21,19 +21,19 @@ type Props = {
 
 const SWIPE_PX = 50;
 
-/** Full-screen viewer: arrow keys, swipe, caption, author link, edit when allowed. */
+
 export function PhotoViewer({ items, index, onIndexChange, onClose }: Props) {
   const swipeStart = useRef<number | null>(null);
   const total = items.length;
   const i = Math.min(index, total - 1);
   const item = items[i];
 
-  // A post can be deleted while viewing: close when nothing is left.
+  
   useEffect(() => {
     if (total === 0) onClose();
   }, [total, onClose]);
 
-  // Warm the next image.
+  
   useEffect(() => {
     const next = items[i + 1];
     if (next) new Image().src = photoUrl(next.photo.path);
