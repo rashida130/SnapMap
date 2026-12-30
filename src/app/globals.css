@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Light discovery theme */
+
 :root {
   --background: #ffffff;
   --foreground: #222222;
@@ -18,7 +18,7 @@
   --secondary-foreground: #222222;
   --muted: #f4f5f6;
   --muted-foreground: #63666b;
-  --accent: #db304e; /* the ONE highlight: focus ring, live dot, selected pin */
+  --accent: #db304e; 
   --accent-foreground: #ffffff;
   --destructive: #b4473f;
   --destructive-foreground: #ffffff;
@@ -118,10 +118,10 @@
   ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 }
 
-/* Pages other than the map sit under the floating header: add this class. */
+
 @utility page-offset { padding-top: 4.5rem; }
 
-/* All motion off under prefers-reduced-motion */
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
