@@ -6,12 +6,12 @@ import { Input } from "@/components/ui/input";
 
 type Props = { value: string; onChange: (value: string) => void };
 
-/** Debounced (300 ms) search by spot name; the committed value lives in the URL as `q`. */
+
 export function SearchBar({ value, onChange }: Props) {
   const [text, setText] = useState(value);
   const lastSent = useRef(value);
 
-  // Debounce typing into the URL.
+  
   useEffect(() => {
     if (text === lastSent.current) return;
     const t = window.setTimeout(() => {
@@ -21,7 +21,7 @@ export function SearchBar({ value, onChange }: Props) {
     return () => window.clearTimeout(t);
   }, [text, onChange]);
 
-  // Follow external URL changes (back button, shared link) without clobbering typing.
+  
   useEffect(() => {
     if (value !== lastSent.current) {
       lastSent.current = value;
