@@ -1,8 +1,4 @@
-// Session refresh + route guards — Snapmap Shared Contract, Section 9.1.
-//
-// Next.js 16: this file is `proxy.ts` exporting `proxy` (not middleware.ts).
-// Because the project uses the src/ folder, Next.js only picks it up at
-// src/proxy.ts (next to src/app), not at the repository root.
+
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/proxy";
 
