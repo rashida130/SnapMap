@@ -1,5 +1,4 @@
-// Zod schemas with the limits from the contract. Shared by the real and mock
-// implementations so both reject exactly the same input.
+
 import { z } from "zod";
 import { MAX_PHOTO_BYTES, MAX_PHOTOS_PER_POST } from "../constants";
 import type { AppError, Category, PreparedPhoto } from "../types";
@@ -92,19 +91,18 @@ export function checkPhotos(photos: PreparedPhoto[], max: number = MAX_PHOTOS_PE
   return null;
 }
 
-/** Empty or whitespace-only text becomes null. */
+
 export function emptyToNull(s: string | null | undefined): string | null {
   if (s == null) return null;
   const t = s.trim();
   return t === "" ? null : t;
 }
 
-/** Escapes % and _ so a search is a plain substring match in ILIKE. */
+
 export function escapeLike(s: string): string {
   return s.replace(/[\\%_]/g, (m) => `\\${m}`);
 }
 
-/** Splits a map view that crosses the date line (west > east) into two boxes. */
 export function splitBounds(b: { north: number; south: number; east: number; west: number }) {
   const south = Math.min(b.south, b.north);
   const north = Math.max(b.south, b.north);
