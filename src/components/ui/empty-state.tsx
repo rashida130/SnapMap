@@ -7,7 +7,7 @@ type EmptyStateProps = {
   className?: string;
 };
 
-/** Empty/error placeholder with a soft blurred steel glow behind it. */
+
 export function EmptyState({ title, description, action, className }: EmptyStateProps) {
   return (
     <div
