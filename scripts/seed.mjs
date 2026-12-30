@@ -1,11 +1,4 @@
-// Seed script (A11): creates seed users, 24 spots in 4 cities and 1-3 photos per spot,
-// going through the real Supabase API with the publishable key (so RLS applies).
-//
-//   pnpm seed          (reads .env.local)
-//
-// Photos: if scripts/seed-photos/ contains .webp files (each under 500 KB), those are used.
-// Otherwise free-licence photos are downloaded from picsum.photos (Unsplash licence).
-// Safe to run twice: users that exist are signed in, spots that exist are skipped.
+
 import { createClient } from "@supabase/supabase-js";
 import { readdir, readFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
@@ -59,7 +52,7 @@ const SPOTS = [
 const CAPTIONS = ["Golden hour did not disappoint.", "Worth the early alarm.", null, "Came back three times for this light.", "Blue hour from here is unreal.", null];
 const SIZES = [[1200, 800], [800, 1200], [1100, 1100]];
 
-// ---------------------------------------------------------------------------
+
 
 const here = dirname(fileURLToPath(import.meta.url));
 let localPhotos = [];
@@ -67,11 +60,11 @@ try {
   const dir = join(here, "seed-photos");
   localPhotos = (await readdir(dir)).filter((f) => f.toLowerCase().endsWith(".webp")).map((f) => join(dir, f));
 } catch {
-  // no local folder
+ 
 }
 console.log(localPhotos.length ? `Using ${localPhotos.length} photos from scripts/seed-photos/` : "Downloading photos from picsum.photos");
 
-/** Reads WebP width/height from the file header (VP8, VP8L and VP8X). */
+
 function webpSize(buf) {
   const type = buf.toString("ascii", 12, 16);
   if (type === "VP8X") return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
@@ -139,7 +132,7 @@ for (let s = 0; s < SPOTS.length; s++) {
   const { data: poiId, error } = await owner.client.rpc("create_poi", { name, description: description ?? "", category, lat, lng });
   if (error) throw new Error(`create_poi failed for ${name}: ${error.message}`);
 
-  // One post by the creator, and every third spot also gets a post by someone else.
+  
   const posters = s % 3 === 0 ? [owner, users[(s + 1) % users.length]] : [owner];
   for (const [k, poster] of posters.entries()) {
     const { data: post, error: postErr } = await poster.client
