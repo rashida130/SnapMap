@@ -12,10 +12,7 @@ function subscribe(cb: () => void) {
 const useViewportHeight = () =>
   useSyncExternalStore(subscribe, () => window.innerHeight, () => 0);
 
-/**
- * Draggable bottom sheet with three snap points (peek / half / full).
- * Drag the handle, tap it to cycle, or use Arrow Up/Down on it.
- */
+
 export function BottomSheet({ children }: { children: React.ReactNode }) {
   const vh = useViewportHeight();
   const [snap, setSnap] = useState(1);
