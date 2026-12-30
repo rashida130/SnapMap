@@ -1,6 +1,4 @@
-// The data-layer surface — Snapmap Shared Contract, Section 8.
-// Both the real implementation (./real) and the mock (./mock) must satisfy
-// `DataApi`, so TypeScript guarantees they have identical signatures.
+
 import type {
   Bounds, Category, LatLng, NearbyPoi, Page, PoiDetail, PoiSummary, Post,
   PostWithPoi, PreparedPhoto, Profile, Result,
@@ -40,14 +38,11 @@ export type DataApi = {
   uploadAvatar(photo: PreparedPhoto): Promise<Result<{ avatarPath: string }>>;
 };
 
-/**
- * Internal (P1 only): what `useCurrentUser` needs. Not part of the public
- * contract, so it is not re-exported from `@/lib/api`.
- */
+
 export type SessionApi = {
-  /** The signed-in user's profile, or null for guests. */
+ 
   getCurrentUser(): Promise<Result<Profile | null>>;
-  /** Calls `cb` after sign-in, sign-out or a profile change. Returns an unsubscribe function. */
+ 
   onAuthChange(cb: () => void): () => void;
 };
 
