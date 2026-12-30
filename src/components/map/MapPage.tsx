@@ -22,7 +22,7 @@ import { useMapParams } from "./use-map-params";
 const MapView = dynamic(() => import("./MapView").then(m => m.MapView), { ssr: false });
 
 export function MapPage() {
-  // useSearchParams needs a Suspense boundary.
+  
   return (
     <Suspense
       fallback={
